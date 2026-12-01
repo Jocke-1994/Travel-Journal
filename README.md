@@ -1,98 +1,74 @@
-# ✨ TRAVEL JOURNAL (Planera • Spara • Res • Minns)
+# Travel Journal
 
-## 👥 Team & Credits
-Detta projekt är skapat av:
-* Joakim https://github.com/Jocke-1994/
-* André https://github.com/Burra17
-* Bozhidar https://github.com/b1-loop
-* Georgia https://github.com/geoch4
-* Yousuf https://github.com/youabd123
+**Plan, save for and remember your trips, in a console app built with C# and Spectre.Console.**
 
-## 🧭 1. Översikt
+A team project from the .NET programme at NBI/Handelsakademin. You add trips, including ones you took years ago, set a budget, save towards a dream trip, rate and review where you've been, and see your travels on a world map.
 
-Travel Journal är en applikation som hjälper användare att:
+<p align="center">
+  <img src="docs/images/FirstMenu.png" width="420" alt="Main menu: view profile, add trips, show all trips, budget and savings, statistics, edit trips, AI travel assistant, world map, support and log out.">
+</p>
 
-* 🌍 Planera nya resor
-* 💰 Spara till sina drömresor
-* 📝 Dokumentera både nya och gamla resor
-* 📊 Ta del av statistik
+## Features
 
-Användaren kan även lägga in äldre resor retroaktivt för att bygga en komplett resehistorik.
+- **Trips.** Add, edit and delete trips with country, city, dates, budget, cost and number of travellers. Past trips can be added afterwards to build a full history.
+- **Budget and savings.** A savings overview per destination that flags trips that went over budget.
+- **Reviews and statistics.** Rate trips from 1 to 5, write a review and see statistics and top lists.
+- **World map.** Generates an HTML map that highlights the countries you have visited.
+- **AI travel assistant.** Travel suggestions from the OpenAI API.
+- **Accounts.** Registration and login, with two-factor codes sent by email over SMTP.
+- **Support and admin.** A support flow for users and an admin menu for managing accounts.
 
----
+<p align="center">
+  <img src="docs/images/TravelSavings.png" width="560" alt="Travel savings account: each destination with budget, cost and a status of over budget, upcoming or within budget.">
+</p>
 
-## 👥 2. User Journeys
+<p align="center">
+  <img src="docs/images/WorldMap.png" width="720" alt="World map with the visited countries, Sweden and Norway, highlighted in green, and a counter of visited countries.">
+</p>
 
-### 2.1 ✈️ Planera en resa
+## Tech stack
 
-* 🗺️ Välj destination
-* 📅 Ange datum
-* 💳 Sätt budget
-* 🧠 Få rekommendationer
-* 📥 Stöd för framtida och redan genomförda resor
+| Part | Technology |
+|:---|:---|
+| **App** | C#, .NET 8, console application |
+| **UI** | Spectre.Console: menus, tables, prompts and colours |
+| **Storage** | JSON files per user |
+| **AI** | OpenAI API (`gpt-4o-mini`) |
+| **Email** | SMTP for two-factor codes and notifications |
 
-### 2.2 💰 Spara till en resa
+## Run locally
 
-* 🎯 Sätt sparmål
-* 📉 Visa återstående belopp
+You need the .NET 8 SDK.
 
-### 2.3 📝 Föra resejournal
+```bash
+dotnet run
+```
 
-* ⭐ Betygsätt resan
-* 💬 Lägg till kommentarer
-* 🗃️ Spara minnen
-* 📜 Lägg in äldre resor från tidigare år
-* 📊 Se statistik
+The AI assistant and email need a few environment variables:
 
----
+| Variable | Used for |
+|:---|:---|
+| `API_KEY` | OpenAI API key for the travel assistant |
+| `SMTP_HOST`, `SMTP_PORT` | Mail server. Defaults to `smtp.gmail.com` and `587`. |
+| `SMTP_USER`, `SMTP_PASS` | Mail account that sends the codes |
 
-## ⚙️ 3. Funktionalitet
+## Structure
 
-### 3.1 🗺️ Resmålshantering
+```
+Travel-Journal/
+├── Models/        Account and Trip
+├── Services/      trips, budget, auth, two-factor, AI assistant, world map, support, admin
+├── UIServices/    menus and screens built with Spectre.Console
+├── Data/          JSON storage, account store and logging
+└── map/           HTML template for the world map
+```
 
-* ➕ Lägg till destination (land + stad)
-* 📅 Datum – stöd för gamla och nya resor
-* 💵 Kostnad, budget
-* 👥 Antal personer
-* ✏️ Redigera eller ta bort resor
-* 🔎 Filtrera efter datum, pris, destination och kategori
+## Team
 
-### 3.2 💰 Budget & Sparande
-
-* 🎯 Sätt en budget
-* ⚠️ Budgetvarningar
-* 👛 Sammanställning även för äldre resor
-
-### 3.3 📊 Historik & Statistik
-
-* 📚 Lista resehistorik
-* 🕰️ Lägg in resor bakåt i tiden
-* ⭐ Uppdatera recensioner
-* 🏆 Topplistor
-* 📈 Statistik för både gamla och nya resor
-
-### 3.4 ⭐ Feedback & Recensioner
-
-* ⭐ Betygsätt (1–5 stjärnor)
-* ✍️ Skriv kommentarer
-
----
-
-## 🧑‍💻 4. Användarhantering
-
-### 4.1 📥 Välkomstmeny
-
-* 🔐 Logga in
-* 🆕 Registrera
-* ❓ Glömt lösenord (framtida)
-
-### 4.2 👤 När användaren är inloggad
-
-* ➕ Lägg till resa (även tidigare resor)
-* 📅 Visa kommande resor
-* 📚 Visa historik
-* 💰 Se budgetöversikt
-* 📊 Se statistik
-* 🆘 Support
-* 🌎 Världskarta
-* 🚪 Logga ut
+| | |
+|:---|:---|
+| Joakim | [@Jocke-1994](https://github.com/Jocke-1994) |
+| André | [@Burra17](https://github.com/Burra17) |
+| Bozhidar | [@b1-loop](https://github.com/b1-loop) |
+| Georgia | [@geoch4](https://github.com/geoch4) |
+| Yousuf | [@youabd123](https://github.com/youabd123) |
